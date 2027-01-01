@@ -8,7 +8,7 @@
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:title" content="The Wedding of Dipo & Manda" />
   <meta property="og:description" content="Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam pernikahan kami." />
-  <meta property="og:image" content="https://nikasemesta.github.io/undangan-jawa/olive-editorial/img/pasangan.jpeg" />
+  <meta property="og:image" content="https://ikatjanji.my.id/demo/olive-editorial/img/pasangan.jpeg" />
   <meta property="og:type" content="website" />
 
   <!-- Google Fonts: Editorial Serif + Signature Script + Clean Geometric Sans -->
@@ -2345,10 +2345,8 @@
     </button>
   </div>
 
-  <!-- Background Audio -->
-  <audio id="bgMusic" loop preload="none">
-    <source src="https://assets.mixkit.co/music/preview/mixkit-piano-reflections-22.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- Background Audio (URL diatur dari DATA_MEMPELAI.musikUrl) -->
+  <audio id="bgMusic" loop preload="auto"></audio>
 
   <!-- Lightbox Modal -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
@@ -2377,6 +2375,7 @@
       tanggalAcara: "2026-12-20T08:00:00+07:00",
       tanggalAkhir: "2026-12-20T14:00:00+07:00",
       lokasiSingkat: "Glasshouse Pavilion & Courtyard, Sleman, Yogyakarta",
+      musikUrl: "https://ikatjanji.my.id/audio/piano-teduh.mp3", // Ganti nama file sesuai MP3 di folder audio/
       googleScriptUrl: "", // Isi URL Web App Google Apps Script jika ingin sinkron Google Sheets
       noWA: ""             // Opsional: isi '628xxxxxxxxxx' jika ingin redirect WA setelah kirim RSVP
     };
@@ -2528,6 +2527,14 @@
     /* =========================================
        OPEN INVITATION & AUDIO
     ========================================= */
+    function initAudioSource() {
+      const audio = document.getElementById("bgMusic");
+      if (audio && DATA_MEMPELAI.musikUrl) {
+        audio.src = DATA_MEMPELAI.musikUrl;
+        audio.load();
+      }
+    }
+
     function openInvitation() {
       document.getElementById("cover-overlay").classList.add("is-opened");
       document.body.classList.remove("cover-locked");
@@ -2951,6 +2958,7 @@
         document.getElementById("rsvpNama").value = cleanName;
       }
 
+      initAudioSource();
       renderMediaCollections();
       document.querySelectorAll("img[data-smart-img]").forEach(attachSmartImageFallback);
       startCountdown();
