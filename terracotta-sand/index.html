@@ -2099,10 +2099,8 @@
     </button>
   </div>
 
-  <!-- Background Audio -->
-  <audio id="bgMusic" loop preload="none">
-    <source src="https://assets.mixkit.co/music/preview/mixkit-piano-reflections-22.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- Background Audio (URL diatur dari DATA_MEMPELAI.musikUrl) -->
+  <audio id="bgMusic" loop preload="auto"></audio>
 
   <!-- Lightbox Modal -->
   <div id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
@@ -2132,6 +2130,7 @@
       tanggalAkhir: "2027-04-24T15:00:00+07:00",
       lokasiSingkat: "Teras Senja Coffee & Courtyard, Sukun, Kota Malang",
       storageKey: "terracotta_sand_wishes_nadia_bima",
+      musikUrl: "https://ikatjanji.my.id/audio/akustik-senja.mp3", // Ganti nama file sesuai MP3 di folder audio/
       googleScriptUrl: "",
       noWA: ""
     };
@@ -2242,6 +2241,14 @@
     /* =========================================
        OPEN INVITATION & AUDIO
     ========================================= */
+    function initAudioSource() {
+      const audio = document.getElementById("bgMusic");
+      if (audio && DATA_MEMPELAI.musikUrl) {
+        audio.src = DATA_MEMPELAI.musikUrl;
+        audio.load();
+      }
+    }
+
     function openInvitation() {
       document.getElementById("cover-overlay").classList.add("is-opened");
       document.body.classList.remove("cover-locked");
@@ -2553,6 +2560,7 @@
         document.getElementById("rsvpNama").value = cleanName;
       }
 
+      initAudioSource();
       renderGallery();
       document.querySelectorAll("img[data-smart-img]").forEach(attachSmartImageFallback);
       startCountdown();
