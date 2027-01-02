@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirim Undangan — Bagas &amp; Naya (Mocha Journal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=La+Belle+Aurore&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --paper: #FAF6F0;
+      --paper-pure: #FFFDF9;
+      --oat: #F0E6D8;
+      --latte: #DECAB3;
+      --caramel: #A97B56;
+      --mocha: #5C3F31;
+      --espresso: #2A1C16;
+      --ink: #2C1E18;
+      --ink-muted: #68564B;
+      --rule: #E4D6C5;
+      --rule-strong: #CEB9A2;
+      --ok: #2E6449;
+      --ok-soft: #E9F3EE;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.96rem;
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Book Jacket Editorial Header */
+    .hero-head {
+      position: relative;
+      background-color: var(--espresso);
+      color: var(--paper);
+      border-radius: 10px;
+      padding: 30px 26px;
+      margin-bottom: 18px;
+      border-left: 5px solid var(--caramel);
+      box-shadow: 0 16px 34px rgba(42, 28, 22, 0.16);
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--latte);
+      font-weight: 600;
+    }
+
+    .hero-monogram {
+      font-family: 'La Belle Aurore', cursive;
+      font-size: 1.45rem;
+      color: var(--latte);
+      line-height: 1;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.55rem;
+      font-weight: 500;
+      line-height: 1.04;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--latte);
+    }
+
+    .hero-meta {
+      font-size: 0.94rem;
+      color: rgba(250, 246, 240, 0.84);
+    }
+
+    .url-bar {
+      margin-top: 16px;
+      background: rgba(250, 246, 240, 0.08);
+      border: 1px solid rgba(222, 202, 179, 0.28);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      word-break: break-all;
+      color: var(--paper);
+    }
+
+    .card {
+      background: var(--paper-pure);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 24px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(42, 28, 22, 0.04);
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.62rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--espresso);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      margin-bottom: 7px;
+    }
+
+    textarea, input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      border-color: var(--espresso);
+      background: var(--paper-pure);
+    }
+
+    .tpl-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tpl-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tpl-btn.is-active {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--paper);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 6px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.22s ease, transform 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--espresso);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover { background: var(--mocha); }
+
+    .btn-danger {
+      background: rgba(154, 66, 54, 0.1);
+      color: #84372E;
+      border: 1px solid rgba(154, 66, 54, 0.22);
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--ink-muted);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--oat);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--caramel), var(--espresso));
+      transition: width 0.3s ease;
+    }
+
+    .guest-item {
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      background: var(--paper);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .guest-item.is-sent {
+      background: var(--ok-soft);
+      border-color: #B4D3C2;
+    }
+
+    .guest-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .guest-name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--espresso);
+    }
+
+    .status-tag {
+      font-size: 0.78rem;
+      padding: 4px 11px;
+      border-radius: 4px;
+      font-weight: 600;
+      background: var(--oat);
+      color: var(--mocha);
+      border: 1px solid var(--rule-strong);
+      cursor: pointer;
+    }
+
+    .guest-item.is-sent .status-tag {
+      background: var(--ok);
+      color: #FFFFFF;
+      border-color: var(--ok);
+    }
+
+    .guest-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-xs {
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-pure);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-xs:hover {
+      border-color: var(--espresso);
+      opacity: 0.92;
+    }
+
+    .btn-xs.wa {
+      background: #1E7A45;
+      border-color: #1E7A45;
+      color: #FFFFFF;
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 24px);
+      background: var(--espresso);
+      color: var(--paper);
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 24px rgba(42, 28, 22, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    #toast.is-shown {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero-head">
+      <div class="hero-top-row">
+        <div class="hero-eyebrow">Generator Tautan Tamu &bull; Mocha Journal</div>
+        <div class="hero-monogram" aria-hidden="true">B &amp; N</div>
+      </div>
+      <h1 class="hero-title">Bagas <em>&amp;</em> Naya</h1>
+      <p class="hero-meta">Minggu, 15 Agustus 2027 &bull; Pendopo Kayu &amp; Taman Teduh, Yogyakarta</p>
+      <div class="url-bar" id="baseUrlPreview"></div>
+    </header>
+
+    <section class="card">
+      <h2 class="card-title">1. Tambah Daftar Nama Tamu</h2>
+      <label for="guestInput">Tulis 1 nama per baris (boleh sekaligus banyak)</label>
+      <textarea id="guestInput" rows="4" placeholder="Budi Santoso&#10;Ibu Laras &amp; Keluarga&#10;Dimas Pratama"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="addGuests()">
+          <i class="fa-solid fa-plus"></i> Tambahkan ke Daftar
+        </button>
+        <button type="button" class="btn btn-danger" onclick="clearAllGuests()">
+          <i class="fa-regular fa-trash-can"></i> Kosongkan Daftar
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">2. Pilih &amp; Ubah Pesan Pengantar WhatsApp</h2>
+      <div class="tpl-tabs">
+        <button type="button" class="tpl-btn is-active" onclick="selectTemplate('islami', this)">Formal Islami</button>
+        <button type="button" class="tpl-btn" onclick="selectTemplate('umum', this)">Formal Umum</button>
+        <button type="button" class="tpl-btn" onclick="selectTemplate('santai', this)">Santai / Teman</button>
+      </div>
+      <label for="messageTemplate">Gunakan [NAMA_TAMU] dan [LINK_UNDANGAN]</label>
+      <textarea id="messageTemplate" rows="7"></textarea>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">3. Daftar Tamu Siap Kirim</h2>
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="progressText">0 dari 0 terkirim</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div id="guestList"></div>
+    </section>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CONFIG = {
+      idTema: "mocha_journal",
+      namaMempelai: "Bagas & Naya",
+      tanggalAcara: "Minggu, 15 Agustus 2027",
+      fallbackUrl: "https://ikatjanji.my.id/demo/mocha-journal/",
+      storageKey: "ikatjanji_kirim_mocha_journal_bagas_naya"
+    };
+
+    const TEMPLATES = {
+      islami: `Assalamualaikum Warahmatullahi Wabarakatuh\n\nKepada Yth. Bapak/Ibu/Saudara/i [NAMA_TAMU],\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:\n\n*Bagas & Naya*\nMinggu, 15 Agustus 2027\n\nInformasi lengkap acara dapat dibuka melalui tautan berikut:\n[LINK_UNDANGAN]\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamualaikum Warahmatullahi Wabarakatuh`,
+      umum: `Kepada Yth. Bapak/Ibu/Saudara/i [NAMA_TAMU],\n\nDengan penuh kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:\n\n*Bagas & Naya*\nMinggu, 15 Agustus 2027\n\nDetail rangkaian acara dan petunjuk lokasi tersedia pada tautan berikut:\n[LINK_UNDANGAN]\n\nAtas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih.`,
+      santai: `Halo [NAMA_TAMU]!\n\nKabar bahagia nih, insyaAllah kami (*Bagas & Naya*) akan melangsungkan pernikahan pada *Minggu, 15 Agustus 2027* di Yogyakarta.\n\nCek detail acara & konfirmasi kehadiran di sini ya:\n[LINK_UNDANGAN]\n\nDitunggu banget kehadirannya di hari bahagia kami!`
+    };
+
+    let guests = [];
+    let toastTimer = null;
+
+    function detectBaseUrl() {
+      if (window.location.protocol === "file:") {
+        return CONFIG.fallbackUrl;
+      }
+      const cleanPath = window.location.pathname
+        .replace(/\/kirim\.html$/i, "/")
+        .replace(/\/kirim\/?$/i, "/");
+      const normalized = cleanPath.endsWith("/") ? cleanPath : `${cleanPath}/`;
+      return `${window.location.origin}${normalized}`;
+    }
+
+    const BASE_URL = detectBaseUrl();
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function buildGuestUrl(name) {
+      return `${BASE_URL}?to=${encodeURIComponent(name).replace(/%20/g, "+")}`;
+    }
+
+    function buildMessage(name) {
+      const tpl = document.getElementById("messageTemplate").value;
+      const link = buildGuestUrl(name);
+      return tpl.replace(/\[NAMA_TAMU\]/g, name).replace(/\[LINK_UNDANGAN\]/g, link);
+    }
+
+    function loadGuests() {
+      try {
+        const raw = localStorage.getItem(CONFIG.storageKey);
+        guests = raw ? JSON.parse(raw) : [{ name: "Budi Santoso", sent: false }];
+      } catch {
+        guests = [{ name: "Budi Santoso", sent: false }];
+      }
+      renderGuests();
+    }
+
+    function saveGuests() {
+      try {
+        localStorage.setItem(CONFIG.storageKey, JSON.stringify(guests));
+      } catch {}
+    }
+
+    function addGuests() {
+      const input = document.getElementById("guestInput");
+      const lines = input.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      if (!lines.length) {
+        showToast("Masukkan minimal satu nama tamu");
+        return;
+      }
+      lines.forEach((name) => guests.push({ name, sent: false }));
+      input.value = "";
+      saveGuests();
+      renderGuests();
+      showToast(`${lines.length} tamu ditambahkan`);
+    }
+
+    function clearAllGuests() {
+      guests = [];
+      saveGuests();
+      renderGuests();
+      showToast("Daftar tamu dikosongkan");
+    }
+
+    function removeGuest(idx) {
+      guests.splice(idx, 1);
+      saveGuests();
+      renderGuests();
+    }
+
+    function toggleSent(idx) {
+      guests[idx].sent = !guests[idx].sent;
+      saveGuests();
+      renderGuests();
+    }
+
+    function sendWA(idx) {
+      const g = guests[idx];
+      const msg = buildMessage(g.name);
+      g.sent = true;
+      saveGuests();
+      renderGuests();
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(msg);
+    }
+
+    function selectTemplate(key, btnEl) {
+      document.querySelectorAll(".tpl-btn").forEach((b) => b.classList.remove("is-active"));
+      btnEl.classList.add("is-active");
+      document.getElementById("messageTemplate").value = TEMPLATES[key];
+    }
+
+    function renderGuests() {
+      const listEl = document.getElementById("guestList");
+      const total = guests.length;
+      const sentCount = guests.filter((g) => g.sent).length;
+      const pct = total ? Math.round((sentCount / total) * 100) : 0;
+
+      document.getElementById("progressText").textContent = `${sentCount} dari ${total} terkirim`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      if (!total) {
+        listEl.innerHTML = `<p style="font-size:0.92rem;color:var(--ink-muted);text-align:center;padding:18px 0;">Belum ada nama tamu di daftar.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = guests.map((g, idx) => {
+        const link = buildGuestUrl(g.name);
+        return `
+          <div class="guest-item ${g.sent ? "is-sent" : ""}">
+            <div class="guest-head">
+              <span class="guest-name">${escapeHTML(g.name)}</span>
+              <button type="button" class="status-tag" onclick="toggleSent(${idx})">
+                ${g.sent ? "Terkirim" : "Belum Dikirim"}
+              </button>
+            </div>
+            <div class="guest-actions">
+              <button type="button" class="btn-xs wa" onclick="sendWA(${idx})">
+                <i class="fa-brands fa-whatsapp"></i> Kirim WA
+              </button>
+              <button type="button" class="btn-xs" onclick="copyText(buildMessage(guests[${idx}].name), 'Pesan WA disalin')">
+                <i class="fa-regular fa-copy"></i> Salin Pesan
+              </button>
+              <button type="button" class="btn-xs" onclick="copyText('${link}', 'Link tamu disalin')">
+                <i class="fa-solid fa-link"></i> Salin Link
+              </button>
+              <a href="${link}" target="_blank" rel="noopener" class="btn-xs">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Uji Link
+              </a>
+              <button type="button" class="btn-xs" onclick="removeGuest(${idx})" aria-label="Hapus">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("is-shown");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-shown"), 2400);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("baseUrlPreview").textContent = `URL Dasar Aktif: ${BASE_URL}`;
+      document.getElementById("messageTemplate").value = TEMPLATES.islami;
+      loadGuests();
+    });
+  </script>
+</body>
+</html>

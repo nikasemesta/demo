@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Bagas &amp; Naya — Mocha Journal</title>
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:title" content="The Wedding of Bagas &amp; Naya" />
+  <meta property="og:description" content="Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam pernikahan kami." />
+  <meta property="og:image" content="https://ikatjanji.my.id/demo/mocha-journal/img/pasangan.jpeg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Book Serif + Clean Sans + Calligraphic Signature -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=La+Belle+Aurore&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --paper: #FAF6F0;
+      --paper-pure: #FFFDF9;
+      --oat: #F0E6D8;
+      --latte: #DECAB3;
+      --caramel: #A97B56;
+      --mocha: #5C3F31;
+      --espresso: #2A1C16;
+      --espresso-deep: #1D130F;
+      --ink: #2C1E18;
+      --ink-muted: #68564B;
+      --rule: #E4D6C5;
+      --rule-strong: #CEB9A2;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sign: 'La Belle Aurore', cursive;
+
+      --ease-book: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-curtain: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      color: var(--ink);
+      background-color: var(--paper);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.cover-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* =========================================
+       DEFERRED SCROLL CHOREOGRAPHY (BOOK TEMPO)
+    ========================================= */
+    [data-anim] {
+      opacity: 0;
+      will-change: transform, opacity, clip-path;
+      transition-property: opacity, transform, clip-path;
+      transition-duration: 0.95s;
+      transition-timing-function: var(--ease-book);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    [data-anim="fade-up"] { transform: translate3d(0, 26px, 0); }
+    [data-anim="fade-down"] { transform: translate3d(0, -20px, 0); }
+    [data-anim="slide-left"] { transform: translate3d(-30px, 0, 0); }
+    [data-anim="slide-right"] { transform: translate3d(30px, 0, 0); }
+    [data-anim="scale-in"] { transform: translate3d(0, 14px, 0) scale(0.96); }
+
+    [data-anim="clip-up"] {
+      opacity: 1;
+      clip-path: inset(100% 0 0 0);
+      transition-duration: 1.08s;
+      transition-timing-function: var(--ease-curtain);
+    }
+
+    [data-anim="clip-soft"] {
+      opacity: 0;
+      clip-path: inset(8% 0 8% 0);
+      transform: translate3d(0, 14px, 0);
+      transition-duration: 1.0s;
+      transition-timing-function: var(--ease-curtain);
+    }
+
+    [data-anim="clip-up"] img,
+    [data-anim="clip-soft"] img {
+      transform: scale(1.09);
+      transition: transform 1.25s var(--ease-curtain) var(--delay, 0ms);
+    }
+
+    [data-anim].in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      clip-path: inset(0 0 0 0);
+    }
+
+    [data-anim="clip-up"].in-view img,
+    [data-anim="clip-soft"].in-view img {
+      transform: scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-anim],
+      [data-anim] img {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* =========================================
+       SPLIT-SCREEN SHELL (DESKTOP STAGE + BOOK COLUMN)
+    ========================================= */
+    .split-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .desktop-stage {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .desktop-stage {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: calc(100% - 460px);
+        height: 100vh;
+        overflow: hidden;
+        background-color: var(--espresso);
+        z-index: 1;
+      }
+
+      .desktop-stage-bg {
+        position: absolute;
+        inset: -14px;
+        width: calc(100% + 28px);
+        height: calc(100% + 28px);
+      }
+
+      .desktop-stage-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
+        filter: contrast(1.03) saturate(0.92);
+      }
+
+      .desktop-stage-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(42, 28, 22, 0.22) 0%,
+          rgba(42, 28, 22, 0.14) 44%,
+          rgba(42, 28, 22, 0.86) 100%
+        );
+      }
+
+      .desktop-stage-caption {
+        position: absolute;
+        left: 52px;
+        right: 52px;
+        bottom: 50px;
+        color: var(--paper);
+        z-index: 2;
+      }
+
+      .desktop-stage-eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--latte);
+        margin-bottom: 8px;
+      }
+
+      .desktop-stage-names {
+        font-family: var(--font-serif);
+        font-size: clamp(2.8rem, 3.8vw, 4rem);
+        font-weight: 400;
+        line-height: 1.02;
+        margin-bottom: 12px;
+      }
+
+      .desktop-stage-names em {
+        font-style: italic;
+        color: var(--latte);
+      }
+
+      .desktop-stage-date {
+        font-size: 0.86rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(250, 246, 240, 0.88);
+      }
+
+      .invitation-column {
+        margin-left: calc(100% - 460px);
+        width: 460px;
+        position: relative;
+        z-index: 2;
+        background-color: var(--paper);
+        box-shadow: -12px 0 42px rgba(42, 28, 22, 0.24);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .desktop-stage { width: calc(100% - 500px); }
+      .invitation-column {
+        margin-left: calc(100% - 500px);
+        width: 500px;
+      }
+    }
+
+    @media (max-width: 959px) {
+      .invitation-column {
+        width: 100%;
+        background-color: var(--paper);
+        position: relative;
+        z-index: 2;
+      }
+    }
+
+    /* =========================================
+       1. COVER OVERLAY — BOOK JACKET (LEFT-ALIGNED)
+    ========================================= */
+    @keyframes coverFade {
+      from { opacity: 0; transform: translate3d(0, 18px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    #cover-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      z-index: 500;
+      background-color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transition: transform 0.95s var(--ease-book), opacity 0.8s ease, visibility 0.95s ease;
+    }
+
+    @media (min-width: 960px) {
+      #cover-overlay {
+        width: 460px;
+        box-shadow: -10px 0 36px rgba(42, 28, 22, 0.24);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      #cover-overlay { width: 500px; }
+    }
+
+    #cover-overlay.is-opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .jacket-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 52vh;
+      min-height: 300px;
+      max-height: 440px;
+      overflow: hidden;
+      background-color: var(--oat);
+      flex-shrink: 0;
+    }
+
+    .jacket-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+    }
+
+    .jacket-photo-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(42, 28, 22, 0.28) 0%,
+        rgba(42, 28, 22, 0) 35%,
+        rgba(250, 246, 240, 0.86) 88%,
+        var(--paper) 100%
+      );
+      pointer-events: none;
+    }
+
+    .jacket-top-bar {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--paper-pure);
+      z-index: 2;
+      text-shadow: 0 1px 8px rgba(29, 19, 15, 0.45);
+    }
+
+    .jacket-body {
+      flex: 1;
+      padding: 6px 28px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 3px solid var(--oat);
+      margin-left: 14px;
+    }
+
+    .cover-s1 { opacity: 0; animation: coverFade 0.8s var(--ease-book) 0.14s forwards; }
+    .cover-s2 { opacity: 0; animation: coverFade 0.85s var(--ease-book) 0.26s forwards; }
+    .cover-s3 { opacity: 0; animation: coverFade 0.8s var(--ease-book) 0.38s forwards; }
+    .cover-s4 { opacity: 0; animation: coverFade 0.8s var(--ease-book) 0.5s forwards; }
+
+    .jacket-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .jacket-names {
+      font-family: var(--font-serif);
+      font-size: 3.15rem;
+      font-weight: 500;
+      color: var(--espresso);
+      line-height: 0.98;
+      margin-bottom: 18px;
+    }
+
+    .jacket-names em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--caramel);
+    }
+
+    .jacket-guest {
+      padding: 14px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 22px;
+    }
+
+    .jacket-guest-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .jacket-guest-name {
+      font-family: var(--font-serif);
+      font-size: 1.68rem;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--espresso);
+      min-height: 2rem;
+      line-height: 1.22;
+    }
+
+    .jacket-disclaimer {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* =========================================
+       BUTTONS (PRINTED BOOK STYLE)
+    ========================================= */
+    .btn-espresso {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 6px;
+      border: 1px solid var(--espresso);
+      background-color: var(--espresso);
+      color: var(--paper);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.25s var(--ease-book);
+    }
+
+    .btn-espresso:hover {
+      background-color: var(--mocha);
+      border-color: var(--mocha);
+      transform: translateY(-2px);
+    }
+
+    .btn-ink-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 10px 22px;
+      border-radius: 6px;
+      border: 1px solid var(--mocha);
+      background: transparent;
+      color: var(--espresso);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-ink-outline:hover {
+      background-color: var(--mocha);
+      color: var(--paper);
+    }
+
+    /* =========================================
+       SECTIONS BASE
+    ========================================= */
+    .sec {
+      position: relative;
+      padding: 64px 26px;
+      overflow: hidden;
+    }
+
+    .sec-paper { background-color: var(--paper); color: var(--ink); }
+    .sec-pure { background-color: var(--paper-pure); color: var(--ink); }
+    .sec-oat { background-color: var(--oat); color: var(--ink); }
+    .sec-espresso { background-color: var(--espresso); color: var(--paper); }
+
+    .eyebrow {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .sec-heading {
+      font-family: var(--font-serif);
+      font-size: 2.38rem;
+      font-weight: 500;
+      line-height: 1.08;
+      color: var(--espresso);
+      margin-bottom: 12px;
+    }
+
+    .sec-heading em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--caramel);
+    }
+
+    /* =========================================
+       2. HERO & PLAIN TYPOGRAPHIC COUNTDOWN (NO MARQUEE, NO PILLS)
+    ========================================= */
+    .hero-sec {
+      padding: 36px 26px 52px;
+      background-color: var(--paper);
+    }
+
+    .hero-running-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-photo-plate {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--oat);
+      margin-bottom: 24px;
+    }
+
+    .hero-photo-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 3.1rem;
+      font-weight: 500;
+      color: var(--espresso);
+      line-height: 1.0;
+      margin-bottom: 8px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--caramel);
+    }
+
+    .hero-sub {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+
+    /* Plain Typographic Countdown with Dot Separators */
+    .cd-typo {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 24px;
+    }
+
+    .cd-unit {
+      text-align: center;
+      flex: 1;
+    }
+
+    .cd-num {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      font-weight: 400;
+      color: var(--espresso);
+      line-height: 1;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cd-lbl {
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--caramel);
+    }
+
+    .cd-dot {
+      color: var(--rule-strong);
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      align-self: center;
+      padding-bottom: 14px;
+    }
+
+    /* =========================================
+       3. VERSE — RULED NOTEBOOK PAGE (LIGHT PAPER)
+    ========================================= */
+    .notebook-sec {
+      padding: 52px 26px;
+      background-color: var(--paper-pure);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .notebook-sheet {
+      position: relative;
+      padding: 26px 20px 26px 34px;
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(206, 185, 162, 0.34) 31px,
+        rgba(206, 185, 162, 0.34) 32px
+      );
+      border: 1px solid var(--rule);
+      box-shadow: 0 10px 26px rgba(42, 28, 22, 0.04);
+    }
+
+    .notebook-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 20px;
+      width: 1px;
+      background-color: rgba(169, 123, 86, 0.42);
+    }
+
+    .notebook-monogram {
+      font-family: var(--font-sign);
+      font-size: 2.15rem;
+      color: var(--mocha);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .notebook-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.24rem;
+      line-height: 32px;
+      color: var(--espresso);
+      margin-bottom: 10px;
+    }
+
+    .notebook-ref {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       4. MEMPELAI — ASYMMETRIC JOURNAL PROFILE ROWS
+    ========================================= */
+    .intro-left {
+      margin-bottom: 34px;
+    }
+
+    .intro-salam {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.72rem;
+      color: var(--mocha);
+      margin-bottom: 6px;
+    }
+
+    .intro-text {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .profile-row {
+      display: grid;
+      grid-template-columns: 142px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 22px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .profile-row.is-reverse {
+      grid-template-columns: 1fr 142px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .profile-row.is-reverse .profile-photo {
+      order: 2;
+    }
+
+    .profile-row.is-reverse .profile-info {
+      order: 1;
+      text-align: right;
+    }
+
+    .profile-photo {
+      padding: 6px;
+      background-color: var(--paper-pure);
+      border: 1px solid var(--rule);
+      box-shadow: 0 8px 20px rgba(42, 28, 22, 0.06);
+    }
+
+    .profile-photo-mask {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background-color: var(--oat);
+    }
+
+    .profile-photo-mask img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+    }
+
+    .profile-role {
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .profile-name {
+      font-family: var(--font-serif);
+      font-size: 1.62rem;
+      font-weight: 600;
+      color: var(--espresso);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .profile-parents {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.58;
+      margin-bottom: 10px;
+    }
+
+    .profile-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--mocha);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 2px;
+    }
+
+    @media (max-width: 360px) {
+      .profile-row,
+      .profile-row.is-reverse {
+        grid-template-columns: 1fr;
+      }
+      .profile-row.is-reverse .profile-photo { order: 1; }
+      .profile-row.is-reverse .profile-info { order: 2; text-align: left; }
+    }
+
+    /* =========================================
+       5. RANGKAIAN ACARA — PRINTED TICKET WITH SIDE NOTCHES
+    ========================================= */
+    .ticket-header {
+      margin-bottom: 22px;
+    }
+
+    .ticket-banner {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      margin-bottom: 22px;
+      background-color: var(--paper-pure);
+      border: 1px solid var(--rule);
+    }
+
+    .ticket-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 34%;
+    }
+
+    .wedding-ticket {
+      position: relative;
+      background-color: var(--paper-pure);
+      border: 1px solid var(--rule-strong);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(42, 28, 22, 0.07);
+      overflow: hidden;
+    }
+
+    .ticket-part {
+      padding: 24px 22px;
+    }
+
+    .ticket-perf {
+      position: relative;
+      height: 2px;
+      border-top: 2px dashed var(--rule-strong);
+      margin: 0 14px;
+    }
+
+    .ticket-perf::before,
+    .ticket-perf::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--oat);
+      border: 1px solid var(--rule-strong);
+      transform: translateY(-50%);
+    }
+
+    .ticket-perf::before { left: -27px; }
+    .ticket-perf::after { right: -27px; }
+
+    .ticket-stub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .ticket-session {
+      font-family: var(--font-serif);
+      font-size: 1.62rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .ticket-badge {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      border: 1px solid var(--rule-strong);
+      padding: 3px 10px;
+    }
+
+    .ticket-date {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 3px;
+    }
+
+    .ticket-time {
+      font-size: 0.92rem;
+      color: var(--caramel);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .ticket-venue {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.56;
+    }
+
+    .ticket-footer-bar {
+      background-color: var(--paper);
+      border-top: 1px solid var(--rule);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dress-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dress-inline-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .swatch-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--rule-strong);
+    }
+
+    /* =========================================
+       6. KISAH KAMI — INTERACTIVE YEAR TABS (TURN THE PAGE)
+    ========================================= */
+    .story-tabs {
+      display: flex;
+      gap: 22px;
+      border-bottom: 1px solid var(--rule);
+      margin: 18px 0 24px;
+    }
+
+    .year-tab {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 10px 2px 12px;
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 0.25s ease;
+    }
+
+    .year-tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--espresso);
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease-book);
+    }
+
+    .year-tab.is-active {
+      color: var(--espresso);
+    }
+
+    .year-tab.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .story-page {
+      display: none;
+      animation: pageTurn 0.45s var(--ease-book);
+    }
+
+    .story-page.is-active {
+      display: block;
+    }
+
+    @keyframes pageTurn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .story-page-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--oat);
+      margin-bottom: 16px;
+      border: 1px solid var(--rule);
+    }
+
+    .story-page-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 24%;
+    }
+
+    .story-page-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.65rem;
+      color: var(--espresso);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .story-page-body {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.68;
+    }
+
+    /* =========================================
+       7. GALERI — ASYMMETRIC COLLAGE (1 TALL LEFT + 2 STACKED RIGHT)
+    ========================================= */
+    .collage-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-rows: 175px 175px;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .collage-tile {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: var(--oat);
+      border: 1px solid var(--rule);
+    }
+
+    .collage-tile.is-tall {
+      grid-row: span 2;
+    }
+
+    .collage-wide {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: var(--oat);
+      border: 1px solid var(--rule);
+    }
+
+    .collage-tile img,
+    .collage-wide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+
+    .collage-wide img {
+      object-position: 50% 34%;
+    }
+
+    .collage-tile:hover img,
+    .collage-wide:hover img {
+      transform: scale(1.04);
+      transition: transform 0.6s var(--ease-book) 0s;
+    }
+
+    .zoom-chip {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(42, 28, 22, 0.72);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+    }
+
+    /* =========================================
+       8. TANDA KASIH (COLLAPSIBLE)
+    ========================================= */
+    .gift-panel {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.55s var(--ease-book), opacity 0.4s ease;
+    }
+
+    .gift-panel.is-open {
+      max-height: 780px;
+      opacity: 1;
+      margin-top: 22px;
+    }
+
+    .bank-row {
+      padding: 18px 0;
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .bank-row:last-child {
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .bank-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .bank-name {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .bank-tag {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 600;
+    }
+
+    .bank-num {
+      font-size: 1.16rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--espresso);
+      margin-bottom: 3px;
+    }
+
+    .bank-owner {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    /* =========================================
+       9. RSVP & GUESTBOOK
+    ========================================= */
+    .field { margin-bottom: 16px; }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      background-color: var(--paper-pure);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--espresso);
+    }
+
+    .status-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .status-pill input { display: none; }
+
+    .status-pill span {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--paper-pure);
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .status-pill input:checked + span {
+      background-color: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    .wishes-feed {
+      margin-top: 26px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .wish-item {
+      padding: 14px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .wish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .wish-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .wish-badge {
+      font-size: 0.76rem;
+      padding: 2px 9px;
+      border: 1px solid var(--rule-strong);
+      color: var(--mocha);
+      white-space: nowrap;
+    }
+
+    .wish-msg {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================
+       10. PENUTUP — LEFT-ALIGNED THANK-YOU LETTER + SIGNATURE
+    ========================================= */
+    .letter-sec {
+      padding: 60px 28px 36px;
+      background-color: var(--espresso);
+      color: var(--paper);
+    }
+
+    .letter-photo-strip {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      margin-bottom: 28px;
+      border: 1px solid rgba(222, 202, 179, 0.28);
+      background-color: var(--espresso-deep);
+    }
+
+    .letter-photo-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 22%;
+    }
+
+    .letter-date {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--latte);
+      margin-bottom: 12px;
+    }
+
+    .letter-body {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      line-height: 1.72;
+      color: rgba(250, 246, 240, 0.92);
+      margin-bottom: 18px;
+    }
+
+    .letter-salam {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--latte);
+      margin-bottom: 14px;
+    }
+
+    .letter-signature {
+      font-family: var(--font-sign);
+      font-size: 2.6rem;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 28px;
+    }
+
+    .site-footer {
+      border-top: 1px solid rgba(250, 246, 240, 0.16);
+      padding-top: 18px;
+      font-size: 0.8rem;
+      color: rgba(250, 246, 240, 0.65);
+    }
+
+    /* =========================================
+       FLOATING CONTROLS, LIGHTBOX, TOAST, PLACEHOLDER
+    ========================================= */
+    .floating-controls {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s var(--ease-book);
+    }
+
+    .floating-controls.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .fab-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 246, 240, 0.4);
+      background-color: rgba(42, 28, 22, 0.9);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 18px rgba(29, 19, 15, 0.3);
+      backdrop-filter: blur(6px);
+    }
+
+    .fab-btn.is-active {
+      background-color: var(--paper-pure);
+      color: var(--espresso);
+      border-color: var(--mocha);
+    }
+
+    .fab-btn.is-spinning i {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(29, 19, 15, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #lightbox.is-open { opacity: 1; visibility: visible; }
+
+    #lightbox-img {
+      max-width: 92vw;
+      max-height: 78vh;
+      object-fit: contain;
+    }
+
+    #lightbox-caption {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--paper);
+      text-align: center;
+    }
+
+    .lb-close, .lb-nav {
+      position: absolute;
+      background: rgba(250, 246, 240, 0.14);
+      border: 1px solid rgba(250, 246, 240, 0.28);
+      color: var(--paper);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 24px);
+      background-color: var(--espresso);
+      color: var(--paper);
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 26px rgba(29, 19, 15, 0.3);
+      z-index: 1200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-book);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 140px;
+      background: linear-gradient(145deg, #EADBC8 0%, #C7AA8E 100%);
+      color: var(--espresso);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      padding: 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.96rem;
+    }
+  </style>
+</head>
+<body class="cover-locked">
+
+  <div class="split-layout">
+
+    <!-- LEFT STICKY STAGE (DESKTOP ONLY) -->
+    <aside class="desktop-stage" id="desktopStage">
+      <div class="desktop-stage-bg">
+        <img src="./img/pasangan.jpeg" alt="Bagas & Naya" data-smart-img="pasangan" />
+      </div>
+      <div class="desktop-stage-scrim"></div>
+      <div class="desktop-stage-caption">
+        <div class="desktop-stage-eyebrow">The Wedding Journal</div>
+        <h2 class="desktop-stage-names">Bagas <em>&amp;</em> Naya</h2>
+        <div class="desktop-stage-date">Minggu, 15 Agustus 2027 &bull; Yogyakarta</div>
+      </div>
+    </aside>
+
+    <!-- 1. BOOK JACKET COVER OVERLAY -->
+    <div id="cover-overlay">
+      <div class="jacket-photo-wrap">
+        <div class="jacket-top-bar">
+          <span>Edisi Pernikahan</span>
+          <span>15 &bull; 08 &bull; 2027</span>
+        </div>
+        <img src="./img/pasangan.jpeg" alt="Sampul Bagas & Naya" data-smart-img="pasangan" />
+        <div class="jacket-photo-fade"></div>
+      </div>
+
+      <div class="jacket-body">
+        <div>
+          <p class="jacket-eyebrow cover-s1">The Wedding of</p>
+          <h1 class="jacket-names cover-s2">Bagas <em>&amp;</em><br />Naya</h1>
+
+          <div class="jacket-guest cover-s3">
+            <p class="jacket-guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <div class="jacket-guest-name" id="guestNameDisplay">Tamu Undangan</div>
+            <p class="jacket-disclaimer">Mohon maaf apabila ada kesalahan penulisan nama &amp; gelar</p>
+          </div>
+        </div>
+
+        <div class="cover-s4">
+          <button type="button" class="btn-espresso" onclick="openInvitation()">
+            <span>Buka Undangan</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN BOOK COLUMN -->
+    <main class="invitation-column">
+
+      <!-- 2. HERO & PLAIN TYPOGRAPHIC COUNTDOWN -->
+      <section class="hero-sec" id="hero">
+        <div class="hero-running-head" data-anim="fade-down" style="--delay: 40ms;">
+          <span>Bagas &amp; Naya</span>
+          <span>Yogyakarta, 2027</span>
+        </div>
+
+        <div class="hero-photo-plate" data-anim="clip-up" style="--delay: 100ms;">
+          <img src="./img/pasangan.jpeg" alt="Bagas & Naya" data-smart-img="pasangan" />
+        </div>
+
+        <h1 class="hero-title" data-anim="fade-up" style="--delay: 220ms;">Bagas <em>&amp;</em> Naya</h1>
+        <p class="hero-sub" data-anim="fade-up" style="--delay: 280ms;">Minggu, 15 Agustus 2027 &mdash; Pendopo Kayu &amp; Taman Teduh</p>
+
+        <div class="cd-typo" aria-label="Hitung mundur hari pernikahan" data-anim="fade-up" style="--delay: 340ms;">
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-days">00</span>
+            <span class="cd-lbl">Hari</span>
+          </div>
+          <span class="cd-dot" aria-hidden="true">&middot;</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-lbl">Jam</span>
+          </div>
+          <span class="cd-dot" aria-hidden="true">&middot;</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-mins">00</span>
+            <span class="cd-lbl">Menit</span>
+          </div>
+          <span class="cd-dot" aria-hidden="true">&middot;</span>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-secs">00</span>
+            <span class="cd-lbl">Detik</span>
+          </div>
+        </div>
+
+        <div data-anim="fade-up" style="--delay: 420ms;">
+          <button type="button" class="btn-ink-outline" onclick="downloadCalendar()">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>Simpan ke Kalender</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. RULED NOTEBOOK VERSE -->
+      <section class="notebook-sec">
+        <div class="notebook-sheet" data-anim="fade-up" style="--delay: 100ms;">
+          <div class="notebook-monogram">B &amp; N</div>
+          <p class="notebook-quote">
+            &ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.&rdquo;
+          </p>
+          <p class="notebook-ref">QS. Ar-Rum : 21</p>
+        </div>
+      </section>
+
+      <!-- 4. MEMPELAI — ASYMMETRIC JOURNAL PROFILES -->
+      <section class="sec sec-paper" id="mempelai">
+        <div class="intro-left">
+          <p class="intro-salam" data-anim="fade-up" style="--delay: 60ms;">Assalamualaikum Wr. Wb.</p>
+          <p class="intro-text" data-anim="fade-up" style="--delay: 140ms;">
+            Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam pernikahan kami:
+          </p>
+        </div>
+
+        <!-- Bride (Photo Left, Bio Right) -->
+        <article class="profile-row" data-anim="slide-left" style="--delay: 120ms;">
+          <div class="profile-photo">
+            <div class="profile-photo-mask" data-anim="clip-soft" style="--delay: 180ms;">
+              <img src="./img/wanita.jpeg" alt="Nayara Putri" loading="lazy" data-smart-img="wanita" />
+            </div>
+          </div>
+          <div class="profile-info">
+            <p class="profile-role">Mempelai Wanita</p>
+            <h3 class="profile-name">Nayara Putri, S.Ds.</h3>
+            <p class="profile-parents">
+              Putri pertama dari<br />
+              <strong>Bpk. H. Bambang Susilo</strong> &amp; <strong>Ibu Endang Lestari</strong><br />
+              Sleman, Yogyakarta
+            </p>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="profile-ig">
+              <i class="fa-brands fa-instagram"></i> @nayaraputri
+            </a>
+          </div>
+        </article>
+
+        <!-- Groom (Bio Left, Photo Right) -->
+        <article class="profile-row is-reverse" data-anim="slide-right" style="--delay: 120ms;">
+          <div class="profile-photo">
+            <div class="profile-photo-mask" data-anim="clip-soft" style="--delay: 180ms;">
+              <img src="./img/pria.jpeg" alt="Bagas Pratama" loading="lazy" data-smart-img="pria" />
+            </div>
+          </div>
+          <div class="profile-info">
+            <p class="profile-role">Mempelai Pria</p>
+            <h3 class="profile-name">Bagas Pratama, S.Kom.</h3>
+            <p class="profile-parents">
+              Putra kedua dari<br />
+              <strong>Bpk. Drs. Agus Setiawan</strong> &amp; <strong>Ibu Sri Wahyuni</strong><br />
+              Solo, Jawa Tengah
+            </p>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="profile-ig">
+              <i class="fa-brands fa-instagram"></i> @bagaspratama
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- 5. RANGKAIAN ACARA — PRINTED TICKET WITH SIDE NOTCHES -->
+      <section class="sec sec-oat" id="acara">
+        <div class="ticket-header">
+          <span class="eyebrow" data-anim="fade-up" style="--delay: 60ms;">Save The Date</span>
+          <h2 class="sec-heading" data-anim="fade-up" style="--delay: 140ms;">Tiket <em>Rangkaian Acara</em></h2>
+        </div>
+
+        <div class="ticket-banner" data-anim="clip-soft" style="--delay: 160ms;">
+          <img src="./img/galeri-2.jpeg" alt="Bagas dan Naya" loading="lazy" data-smart-img="galeri-2" />
+        </div>
+
+        <div class="wedding-ticket" data-anim="scale-in" style="--delay: 180ms;">
+          <div class="ticket-part">
+            <div class="ticket-stub-top">
+              <h3 class="ticket-session">Akad Nikah</h3>
+              <span class="ticket-badge">Sesi 01</span>
+            </div>
+            <p class="ticket-date">Minggu, 15 Agustus 2027</p>
+            <p class="ticket-time">Pukul 08.00 &ndash; 10.00 WIB</p>
+            <p class="ticket-venue">
+              <strong>Pendopo Kayu &amp; Taman Teduh</strong><br />
+              Jl. Palagan Tentara Pelajar KM 8, Sleman, Yogyakarta
+            </p>
+          </div>
+
+          <div class="ticket-perf" aria-hidden="true"></div>
+
+          <div class="ticket-part">
+            <div class="ticket-stub-top">
+              <h3 class="ticket-session">Resepsi &amp; Ramah Tamah</h3>
+              <span class="ticket-badge">Sesi 02</span>
+            </div>
+            <p class="ticket-date">Minggu, 15 Agustus 2027</p>
+            <p class="ticket-time">Pukul 11.00 &ndash; 14.30 WIB</p>
+            <p class="ticket-venue">
+              <strong>Pendopo Kayu &amp; Taman Teduh</strong><br />
+              Jl. Palagan Tentara Pelajar KM 8, Sleman, Yogyakarta
+            </p>
+          </div>
+
+          <div class="ticket-footer-bar">
+            <div class="dress-inline">
+              <span class="dress-inline-label">Nuansa Busana</span>
+              <div class="swatch-dots" aria-label="Palet warna busana tamu">
+                <span class="swatch-dot" style="background:#FAF6F0;" title="Cream"></span>
+                <span class="swatch-dot" style="background:#DECAB3;" title="Oat Latte"></span>
+                <span class="swatch-dot" style="background:#A97B56;" title="Caramel"></span>
+                <span class="swatch-dot" style="background:#5C3F31;" title="Mocha"></span>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=Jalan+Palagan+Sleman+Yogyakarta" target="_blank" rel="noopener" class="btn-espresso" style="width:100%;">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Buka Petunjuk Lokasi</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. KISAH KAMI — INTERACTIVE YEAR TABS (NO SWIPE RAIL) -->
+      <section class="sec sec-pure" id="kisah">
+        <span class="eyebrow" data-anim="fade-up" style="--delay: 60ms;">Our Journal</span>
+        <h2 class="sec-heading" data-anim="fade-up" style="--delay: 140ms;">Lembar <em>Kisah Kami</em></h2>
+
+        <div class="story-tabs" role="tablist" aria-label="Pilih tahun kisah" data-anim="fade-up" style="--delay: 200ms;">
+          <button type="button" class="year-tab is-active" role="tab" aria-selected="true" onclick="openStoryYear('2023', this)">2023</button>
+          <button type="button" class="year-tab" role="tab" aria-selected="false" onclick="openStoryYear('2025', this)">2025</button>
+          <button type="button" class="year-tab" role="tab" aria-selected="false" onclick="openStoryYear('2027', this)">2027</button>
+        </div>
+
+        <article class="story-page is-active" id="story-2023" role="tabpanel">
+          <div class="story-page-photo">
+            <img src="./img/galeri-1.jpeg" alt="Pertemuan 2023" loading="lazy" data-smart-img="galeri-1" />
+          </div>
+          <h3 class="story-page-title">Dua Cangkir di Sudut Hujan</h3>
+          <p class="story-page-body">
+            Berawal dari meja kecil yang sama di kedai kopi kayu saat hujan sore mengguyur Yogyakarta. Obrolan ringan soal buku dan desain membuat waktu tak terasa.
+          </p>
+        </article>
+
+        <article class="story-page" id="story-2025" role="tabpanel">
+          <div class="story-page-photo">
+            <img src="./img/galeri-3.jpeg" alt="Perjalanan 2025" loading="lazy" data-smart-img="galeri-3" />
+          </div>
+          <h3 class="story-page-title">Pulang yang Paling Hangat</h3>
+          <p class="story-page-body">
+            Dari tawa sederhana hingga hari-hari sibuk, kami belajar bahwa ketenangan paling nyata adalah saat memiliki teman cerita seumur hidup.
+          </p>
+        </article>
+
+        <article class="story-page" id="story-2027" role="tabpanel">
+          <div class="story-page-photo">
+            <img src="./img/galeri-4.jpeg" alt="Pernikahan 2027" loading="lazy" data-smart-img="galeri-4" />
+          </div>
+          <h3 class="story-page-title">Satu Rumah, Satu Doa</h3>
+          <p class="story-page-body">
+            Dengan izin Allah SWT dan restu kedua keluarga besar, kami siap menuliskan lembar baru kehidupan dalam ikatan pernikahan yang suci.
+          </p>
+        </article>
+      </section>
+
+      <!-- 7. GALERI — ASYMMETRIC COLLAGE -->
+      <section class="sec sec-paper" id="galeri">
+        <span class="eyebrow" data-anim="fade-up" style="--delay: 60ms;">Photo Album</span>
+        <h2 class="sec-heading" data-anim="fade-up" style="--delay: 140ms;">Potret <em>Kenangan</em></h2>
+
+        <div class="collage-grid" data-anim="fade-up" style="--delay: 200ms;">
+          <div class="collage-tile is-tall" onclick="openLightbox(0)">
+            <img src="./img/pasangan.jpeg" alt="Potret Bagas & Naya" loading="lazy" data-smart-img="pasangan" />
+            <span class="zoom-chip"><i class="fa-solid fa-expand"></i></span>
+          </div>
+          <div class="collage-tile" onclick="openLightbox(1)">
+            <img src="./img/galeri-1.jpeg" alt="Langkah Santai di Beranda" loading="lazy" data-smart-img="galeri-1" />
+            <span class="zoom-chip"><i class="fa-solid fa-expand"></i></span>
+          </div>
+          <div class="collage-tile" onclick="openLightbox(2)">
+            <img src="./img/galeri-3.jpeg" alt="Tawa Kecil di Antara Dua Cangkir" loading="lazy" data-smart-img="galeri-3" />
+            <span class="zoom-chip"><i class="fa-solid fa-expand"></i></span>
+          </div>
+        </div>
+
+        <div class="collage-wide" data-anim="clip-soft" style="--delay: 240ms;" onclick="openLightbox(3)">
+          <img src="./img/galeri-2.jpeg" alt="Sore Hangat di Sudut Kafe Kayu" loading="lazy" data-smart-img="galeri-2" />
+          <span class="zoom-chip"><i class="fa-solid fa-expand"></i></span>
+        </div>
+      </section>
+
+      <!-- 8. TANDA KASIH -->
+      <section class="sec sec-oat" id="kado">
+        <span class="eyebrow" data-anim="fade-up" style="--delay: 60ms;">Wedding Gift</span>
+        <h2 class="sec-heading" data-anim="fade-up" style="--delay: 140ms;">Tanda <em>Kasih</em></h2>
+        <p data-anim="fade-up" style="font-size:0.95rem;color:var(--ink-muted);margin-bottom:20px;--delay: 200ms;">
+          Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan hadiah terindah bagi kami. Apabila berkenan memberikan tanda kasih, dapat disalurkan melalui:
+        </p>
+
+        <div data-anim="fade-up" style="--delay: 260ms;">
+          <button type="button" class="btn-espresso" id="btnToggleGift" onclick="toggleGiftPanel()">
+            <i class="fa-solid fa-gift"></i>
+            <span>Lihat Rekening &amp; Alamat</span>
+          </button>
+        </div>
+
+        <div class="gift-panel" id="giftPanel">
+          <div class="bank-row">
+            <div class="bank-head">
+              <span class="bank-name">Bank BCA</span>
+              <span class="bank-tag">Transfer</span>
+            </div>
+            <div class="bank-num">4560 7721 34</div>
+            <div class="bank-owner">a.n. Nayara Putri</div>
+            <button type="button" class="btn-ink-outline" onclick="copyText('4560772134', 'Nomor rekening BCA berhasil disalin')">
+              <i class="fa-regular fa-copy"></i> Salin Rekening
+            </button>
+          </div>
+
+          <div class="bank-row">
+            <div class="bank-head">
+              <span class="bank-name">Bank Mandiri</span>
+              <span class="bank-tag">Transfer</span>
+            </div>
+            <div class="bank-num">1370 0192 4410 8</div>
+            <div class="bank-owner">a.n. Bagas Pratama</div>
+            <button type="button" class="btn-ink-outline" onclick="copyText('1370019244108', 'Nomor rekening Mandiri berhasil disalin')">
+              <i class="fa-regular fa-copy"></i> Salin Rekening
+            </button>
+          </div>
+
+          <div class="bank-row">
+            <div class="bank-head">
+              <span class="bank-name">Kirim Kado Fisik</span>
+              <span class="bank-tag">Alamat</span>
+            </div>
+            <div class="bank-owner">
+              Nayara Putri &bull; Perumahan Griya Palagan Asri Blok B7, Sariharjo, Ngaglik, Sleman, Yogyakarta 55581
+            </div>
+            <button type="button" class="btn-ink-outline" onclick="copyText('Perumahan Griya Palagan Asri Blok B7, Sariharjo, Ngaglik, Sleman, Yogyakarta 55581', 'Alamat pengiriman kado berhasil disalin')">
+              <i class="fa-regular fa-copy"></i> Salin Alamat
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. RSVP & GUESTBOOK -->
+      <section class="sec sec-paper" id="rsvp">
+        <span class="eyebrow" data-anim="fade-up" style="--delay: 60ms;">RSVP &amp; Guestbook</span>
+        <h2 class="sec-heading" data-anim="fade-up" style="--delay: 140ms;">Buku <em>Tamu &amp; Doa</em></h2>
+
+        <form id="rsvpForm" onsubmit="submitRSVP(event)" data-anim="fade-up" style="margin-top:20px;--delay: 200ms;">
+          <div class="field">
+            <label for="rsvpNama">Nama Lengkap</label>
+            <input type="text" id="rsvpNama" required placeholder="Tuliskan nama Anda" />
+          </div>
+
+          <div class="field">
+            <label>Konfirmasi Kehadiran</label>
+            <div class="status-pills">
+              <label class="status-pill">
+                <input type="radio" name="kehadiran" value="Hadir" checked />
+                <span>InsyaAllah Hadir</span>
+              </label>
+              <label class="status-pill">
+                <input type="radio" name="kehadiran" value="Berhalangan" />
+                <span>Berhalangan</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rsvpJumlah">Jumlah Tamu</label>
+            <select id="rsvpJumlah">
+              <option value="1">1 Orang</option>
+              <option value="2">2 Orang</option>
+              <option value="3">3 Orang</option>
+              <option value="4">4 Orang</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="rsvpPesan">Ucapan &amp; Doa Restu</label>
+            <textarea id="rsvpPesan" rows="3" required placeholder="Tuliskan doa hangat untuk Bagas &amp; Naya..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-espresso" style="width:100%;">
+            <i class="fa-regular fa-paper-plane"></i>
+            <span>Kirim Ucapan</span>
+          </button>
+        </form>
+
+        <div class="wishes-feed" id="wishesFeed" aria-live="polite"></div>
+      </section>
+
+      <!-- 10. PENUTUP — LEFT-ALIGNED THANK-YOU LETTER -->
+      <section class="letter-sec">
+        <div class="letter-photo-strip" data-anim="clip-up" style="--delay: 100ms;">
+          <img src="./img/galeri-4.jpeg" alt="Bagas dan Naya" loading="lazy" data-smart-img="galeri-4" />
+        </div>
+
+        <p class="letter-date" data-anim="fade-up" style="--delay: 160ms;">Yogyakarta, 15 Agustus 2027</p>
+        <p class="letter-body" data-anim="fade-up" style="--delay: 220ms;">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu bagi langkah baru kami berdua.
+        </p>
+        <p class="letter-salam" data-anim="fade-up" style="--delay: 280ms;">Wassalamualaikum Wr. Wb.</p>
+        <div class="letter-signature" data-anim="fade-up" style="--delay: 340ms;">Bagas &amp; Naya</div>
+
+        <footer class="site-footer">
+          &copy; 2027 Bagas &amp; Naya &bull; Mocha Journal by Ikat Janji
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Floating Controls -->
+  <div class="floating-controls" id="floatingControls">
+    <button type="button" class="fab-btn" id="btnAudio" onclick="toggleAudio()" title="Putar / Hentikan Musik" aria-label="Putar atau hentikan musik">
+      <i class="fa-solid fa-music"></i>
+    </button>
+    <button type="button" class="fab-btn" id="btnAutoScroll" onclick="toggleAutoScroll()" title="Gulir Otomatis" aria-label="Aktifkan atau hentikan gulir otomatis">
+      <i class="fa-solid fa-angles-down"></i>
+    </button>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="Tutup">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button type="button" class="lb-nav lb-prev" onclick="stepLightbox(-1)" aria-label="Foto sebelumnya">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+    <button type="button" class="lb-nav lb-next" onclick="stepLightbox(1)" aria-label="Foto berikutnya">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DATA_MEMPELAI = {
+      namaSingkat: "Bagas & Naya",
+      tanggalAcara: "2027-08-15T08:00:00+07:00",
+      tanggalAkhir: "2027-08-15T14:30:00+07:00",
+      lokasiSingkat: "Pendopo Kayu & Taman Teduh, Jl. Palagan KM 8, Yogyakarta",
+      storageKey: "mocha_journal_wishes_bagas_naya",
+      musikUrl: "https://ikatjanji.my.id/audio/akustik-senja.mp3",
+      googleScriptUrl: "",
+      noWA: ""
+    };
+
+    const GALLERY_ITEMS = [
+      { key: "pasangan", caption: "Potret Bagas & Naya" },
+      { key: "galeri-1", caption: "Langkah Santai di Beranda" },
+      { key: "galeri-3", caption: "Tawa Kecil di Antara Dua Cangkir" },
+      { key: "galeri-2", caption: "Sore Hangat di Sudut Kafe Kayu" },
+      { key: "galeri-4", caption: "Menyambut Babak Selamanya" },
+      { key: "wanita",   caption: "Nayara Putri" },
+      { key: "pria",     caption: "Bagas Pratama" }
+    ];
+
+    const EXT_CANDIDATES = [".jpeg", ".jpg", ".JPEG", ".JPG", ".png"];
+    let currentLightboxIndex = 0;
+    let isAutoScrolling = false;
+    let autoScrollRaf = null;
+    let toastTimer = null;
+    let scrollChoreographyStarted = false;
+
+    function attachSmartImageFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackBound === "1") return;
+      imgEl.dataset.fallbackBound = "1";
+      const key = imgEl.getAttribute("data-smart-img");
+      if (!key) return;
+
+      let extIndex = 0;
+      imgEl.addEventListener("error", () => {
+        extIndex += 1;
+        if (extIndex < EXT_CANDIDATES.length) {
+          imgEl.src = `./img/${key}${EXT_CANDIDATES[extIndex]}`;
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "img-placeholder";
+          placeholder.innerHTML = `<i class="fa-regular fa-image" style="font-size:1.3rem;opacity:0.75;"></i><span>img/${key}.jpeg</span>`;
+          imgEl.replaceWith(placeholder);
+        }
+      });
+    }
+
+    function getResolvedImageSrc(key) {
+      const existing = document.querySelector(`img[data-smart-img="${key}"]`);
+      if (existing && existing.complete && existing.naturalWidth > 0) {
+        return existing.currentSrc || existing.src;
+      }
+      return `./img/${key}.jpeg`;
+    }
+
+    function startScrollChoreography() {
+      if (scrollChoreographyStarted) return;
+      scrollChoreographyStarted = true;
+
+      const animTargets = document.querySelectorAll("[data-anim]");
+      if (!("IntersectionObserver" in window)) {
+        animTargets.forEach((el) => el.classList.add("in-view"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+      animTargets.forEach((el) => observer.observe(el));
+
+      window.addEventListener("scroll", () => {
+        const nearBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+        if (nearBottom) {
+          document.querySelectorAll("[data-anim]:not(.in-view)").forEach((el) => {
+            if (el.getBoundingClientRect().top < window.innerHeight + 60) {
+              el.classList.add("in-view");
+            }
+          });
+        }
+      }, { passive: true });
+    }
+
+    function initAudioSource() {
+      const audio = document.getElementById("bgMusic");
+      if (audio && DATA_MEMPELAI.musikUrl) {
+        audio.src = DATA_MEMPELAI.musikUrl;
+        audio.load();
+      }
+    }
+
+    function openInvitation() {
+      document.getElementById("cover-overlay").classList.add("is-opened");
+      document.body.classList.remove("cover-locked");
+      document.getElementById("floatingControls").classList.add("is-visible");
+
+      const audio = document.getElementById("bgMusic");
+      const btn = document.getElementById("btnAudio");
+      audio.play().then(() => btn.classList.add("is-spinning")).catch(() => {});
+
+      setTimeout(startScrollChoreography, 240);
+    }
+
+    function toggleAudio() {
+      const audio = document.getElementById("bgMusic");
+      const btn = document.getElementById("btnAudio");
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.classList.add("is-spinning");
+          showToast("Musik diputar");
+        }).catch(() => showToast("Sentuh layar untuk memutar musik"));
+      } else {
+        audio.pause();
+        btn.classList.remove("is-spinning");
+        showToast("Musik dijeda");
+      }
+    }
+
+    function openStoryYear(year, btnEl) {
+      document.querySelectorAll(".year-tab").forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-selected", "false");
+      });
+      document.querySelectorAll(".story-page").forEach((p) => p.classList.remove("is-active"));
+      btnEl.classList.add("is-active");
+      btnEl.setAttribute("aria-selected", "true");
+      document.getElementById(`story-${year}`).classList.add("is-active");
+    }
+
+    function toggleAutoScroll() {
+      if (isAutoScrolling) stopAutoScroll(true);
+      else startAutoScroll();
+    }
+
+    function startAutoScroll() {
+      isAutoScrolling = true;
+      const btn = document.getElementById("btnAutoScroll");
+      btn.classList.add("is-active");
+      btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+      showToast("Gulir otomatis aktif");
+
+      function step() {
+        if (!isAutoScrolling) return;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxScroll - 2) {
+          stopAutoScroll(false);
+          return;
+        }
+        window.scrollBy(0, 0.9);
+        autoScrollRaf = requestAnimationFrame(step);
+      }
+      autoScrollRaf = requestAnimationFrame(step);
+    }
+
+    function stopAutoScroll(notify) {
+      if (!isAutoScrolling) return;
+      isAutoScrolling = false;
+      if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+      const btn = document.getElementById("btnAutoScroll");
+      btn.classList.remove("is-active");
+      btn.innerHTML = '<i class="fa-solid fa-angles-down"></i>';
+      if (notify) showToast("Gulir otomatis dihentikan");
+    }
+
+    ["wheel", "touchstart", "keydown"].forEach((evt) => {
+      window.addEventListener(evt, () => {
+        if (isAutoScrolling) stopAutoScroll(false);
+      }, { passive: true });
+    });
+
+    function startCountdown() {
+      const target = new Date(DATA_MEMPELAI.tanggalAcara).getTime();
+      function tick() {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach((id) => {
+            document.getElementById(id).textContent = "00";
+          });
+          return;
+        }
+        document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function downloadCalendar() {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Mocha Journal//Ikat Janji//ID",
+        "BEGIN:VEVENT",
+        `SUMMARY:Pernikahan ${DATA_MEMPELAI.namaSingkat}`,
+        `DESCRIPTION:Akad Nikah dan Resepsi Pernikahan ${DATA_MEMPELAI.namaSingkat}`,
+        "DTSTART:20270815T010000Z",
+        "DTEND:20270815T073000Z",
+        `LOCATION:${DATA_MEMPELAI.lokasiSingkat}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "Pernikahan-Bagas-Naya.ics";
+      link.click();
+      URL.revokeObjectURL(link.href);
+      showToast("Pengingat kalender berhasil diunduh");
+    }
+
+    function toggleGiftPanel() {
+      const panel = document.getElementById("giftPanel");
+      const btn = document.getElementById("btnToggleGift");
+      const isOpen = panel.classList.toggle("is-open");
+      btn.querySelector("span").textContent = isOpen ? "Tutup Rekening & Alamat" : "Lihat Rekening & Alamat";
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(successMsg);
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = (index + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+      const item = GALLERY_ITEMS[currentLightboxIndex];
+      document.getElementById("lightbox-img").src = getResolvedImageSrc(item.key);
+      document.getElementById("lightbox-caption").textContent = item.caption;
+      document.getElementById("lightbox").classList.add("is-open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("is-open");
+    }
+
+    function stepLightbox(delta) {
+      openLightbox(currentLightboxIndex + delta);
+    }
+
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("lightbox");
+      if (!lb.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+    });
+
+    const DEFAULT_WISHES = [
+      {
+        nama: "Rani & Fajar",
+        status: "Hadir",
+        jumlah: "2",
+        pesan: "Selamat menempuh hidup baru Bagas & Naya! Semoga rumah tangganya selalu hangat dan penuh keberkahan."
+      },
+      {
+        nama: "Dimas Wijaya",
+        status: "Hadir",
+        jumlah: "1",
+        pesan: "Lancar sampai hari H ya! Siap hadir ke Jogja sambil ngopi bareng."
+      }
+    ];
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function getLocalWishes() {
+      try {
+        const raw = localStorage.getItem(DATA_MEMPELAI.storageKey);
+        if (!raw) return DEFAULT_WISHES;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_WISHES;
+      } catch {
+        return DEFAULT_WISHES;
+      }
+    }
+
+    function loadWishes() {
+      if (DATA_MEMPELAI.googleScriptUrl) {
+        fetch(DATA_MEMPELAI.googleScriptUrl)
+          .then((res) => res.json())
+          .then((data) => renderWishes(Array.isArray(data) && data.length ? data : getLocalWishes()))
+          .catch(() => renderWishes(getLocalWishes()));
+      } else {
+        renderWishes(getLocalWishes());
+      }
+    }
+
+    function renderWishes(list) {
+      const feed = document.getElementById("wishesFeed");
+      feed.innerHTML = list.map((item) => {
+        const isAbsent = item.status !== "Hadir";
+        const badgeText = isAbsent ? "Berhalangan" : `Hadir (${escapeHTML(item.jumlah || 1)})`;
+        return `
+          <div class="wish-item">
+            <div class="wish-top">
+              <span class="wish-name">${escapeHTML(item.nama)}</span>
+              <span class="wish-badge">${badgeText}</span>
+            </div>
+            <p class="wish-msg">${escapeHTML(item.pesan)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function submitRSVP(e) {
+      e.preventDefault();
+      const nama = document.getElementById("rsvpNama").value.trim();
+      const status = document.querySelector('input[name="kehadiran"]:checked').value;
+      const jumlah = document.getElementById("rsvpJumlah").value;
+      const pesan = document.getElementById("rsvpPesan").value.trim();
+      if (!nama || !pesan) return;
+
+      const entry = { nama, status, jumlah, pesan };
+      const current = getLocalWishes();
+      current.unshift(entry);
+      try {
+        localStorage.setItem(DATA_MEMPELAI.storageKey, JSON.stringify(current));
+      } catch {}
+      renderWishes(current);
+
+      if (DATA_MEMPELAI.googleScriptUrl) {
+        fetch(DATA_MEMPELAI.googleScriptUrl, {
+          method: "POST",
+          body: JSON.stringify(entry)
+        }).catch(() => {});
+      }
+
+      if (DATA_MEMPELAI.noWA) {
+        const waText = `Halo ${DATA_MEMPELAI.namaSingkat}, saya mengonfirmasi kehadiran:\n*Nama:* ${nama}\n*Kehadiran:* ${status}\n*Jumlah:* ${jumlah} orang\n*Ucapan:* "${pesan}"`;
+        window.open(`https://api.whatsapp.com/send?phone=${DATA_MEMPELAI.noWA}&text=${encodeURIComponent(waText)}`, "_blank");
+      }
+
+      document.getElementById("rsvpForm").reset();
+      showToast("Terima kasih, ucapan Anda telah tersimpan");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("is-shown");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-shown"), 2600);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const guest = params.get("to");
+      if (guest) {
+        const cleanName = decodeURIComponent(guest.replace(/\+/g, " "));
+        document.getElementById("guestNameDisplay").textContent = cleanName;
+        document.getElementById("rsvpNama").value = cleanName;
+      }
+
+      initAudioSource();
+      document.querySelectorAll("img[data-smart-img]").forEach(attachSmartImageFallback);
+      startCountdown();
+      loadWishes();
+    });
+  </script>
+</body>
+</html>
